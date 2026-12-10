@@ -6,24 +6,26 @@ import Student from "../pages/Student";
 function Navbar() {
   return (
     <div>
-      <div style={{
-        display:"flex",
-        alignItems:"center",
-        justifyContent:"space-evenly"
-      }}>
-          <div>
-            <h2>Unity Tech Hub</h2>
+      <div className="flex items-center justify-evenly py-4 bg-white shadow-sm">
+        <div>
+          <h2 className="text-3xl font-bold text-[#6B8E5A]">Unity Tech Hub</h2>
         </div>
         <div>
-          <nav>
+          <nav className="flex gap-2 p-1.5 rounded-xl bg-[#E8EFE3]">
             <Link to="/admin">
-              <button>Admin</button>
+              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
+                Admin
+              </button>
             </Link>
             <Link to="/instructor">
-              <button>Instructor</button>
+              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
+                Instructor
+              </button>
             </Link>
             <Link to="/student">
-              <button>Student</button>
+              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
+                Student
+              </button>
             </Link>
           </nav>
         </div>
