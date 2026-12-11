@@ -1,12 +1,9 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React from 'react'
 
 function Instructor() {
   return (
-    <div>
-      
-    </div>
-  );
+    <div>Instructor</div>
+  )
 }
 
-export default Instructor;
+export default Instructor

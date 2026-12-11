@@ -1,11 +1,8 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 
 function Student() {
   return (
-    <div>
-      
-    </div>
+    <div>Student</div>
   )
 }
 

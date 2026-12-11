@@ -1,43 +1,31 @@
-import { Routes, Route, Link } from "react-router-dom";
-import Admin from "../pages/Admin";
-import Instructor from "../pages/Instructor";
-import Student from "../pages/Student";
+import React from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
 function Navbar() {
+    const links=[
+        {label:"Admin",to:"/"},
+        {label:"Instructor",to:"/instructor"},
+        {label:"Student",to:"/student"},
+    ]
   return (
-    <div>
-      <div className="flex items-center justify-evenly py-4 bg-white shadow-sm">
-        <div>
-          <h2 className="text-3xl font-bold text-[#6B8E5A]">Unity Tech Hub</h2>
-        </div>
-        <div>
-          <nav className="flex gap-2 p-1.5 rounded-xl bg-[#E8EFE3]">
-            <Link to="/admin">
-              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
-                Admin
-              </button>
-            </Link>
-            <Link to="/instructor">
-              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
-                Instructor
-              </button>
-            </Link>
-            <Link to="/student">
-              <button className="px-5 py-2 rounded-lg text-sm font-semibold text-[#3F5A33] hover:bg-[#87A96B] hover:text-white transition cursor-pointer">
-                Student
-              </button>
-            </Link>
-          </nav>
-        </div>
-      </div>
-
-      <Routes>
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/instructor" element={<Instructor />} />
-        <Route path="/student" element={<Student />} />
-      </Routes>
-    </div>
-  );
+    <header className='border-b border-slate-200 bg-white'>
+        <nav className='mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:item-center sm:justify-between'  >
+            <Link to="/" className='text-xl font-bold text-slate-900'>Unity Tech Hub</Link>
+            <ul className='flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium'>
+                {
+                    links.map((link)=>(
+                        <li key={link.to}>
+                            <NavLink to={link.to} end>
+                                {link.label}
+                            </NavLink>
+                        </li>
+                    ))
+                }
+            </ul>
+            
+        </nav>
+    </header>
+  )
 }
 
-export default Navbar;
+export default Navbar
