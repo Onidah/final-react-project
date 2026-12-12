@@ -1,9 +1,7 @@
 import "./App.css";
-import Button from './components/Button'
+import Button from "./components/Button";
 
 function App() {
-
-
   const onClickEvent = () => {
     console.log("called");
   };
