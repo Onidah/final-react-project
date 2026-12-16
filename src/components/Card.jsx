@@ -1,4 +1,6 @@
-export default function Card({ vlera, etiketa, gradient }) {
+import React from "react";
+
+function Card({ vlera, etiketa, gradient }) {
   return (
     <div
       className={`rounded-2xl bg-gradient-to-br ${gradient} px-6 py-5 text-white shadow-md shadow-indigo-950/10`}
@@ -10,3 +12,5 @@ export default function Card({ vlera, etiketa, gradient }) {
     </div>
   );
 }
+
+export default Card;
