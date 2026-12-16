@@ -10,7 +10,7 @@ function Navbar() {
   return (
     <header className='border-b border-slate-200 bg-white'>
         <nav className='mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:item-center sm:justify-between'  >
-            <Link to="/" className='text-xl font-bold text-slate-900'>Unity Tech Hub</Link>
+            <Link to="/" className='text-xl font-bold text-slate-900'>Online Course</Link>
             <ul className='flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium'>
                 {
                     links.map((link)=>(
