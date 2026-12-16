@@ -5,7 +5,6 @@ import Student from "./pages/student";
 import Admin from "./pages/Admin";
 import { Routes, Route } from "react-router-dom";
 
-
 function App() {
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-slate-50 via-purple-50/60 to-indigo-100/50 text-zinc-900 selection:bg-violet-600 selection:text-white">
