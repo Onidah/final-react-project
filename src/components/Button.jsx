@@ -1,9 +1,21 @@
-export default function Button({ type, onClick, children }) {
+const variants = {
+  primary:
+    "bg-gradient-to-br from-indigo-400 to-violet-600 text-white shadow-lg shadow-violet-500/30 hover:brightness-110",
+  secondary:
+    "bg-white text-zinc-800 border border-slate-200 hover:bg-slate-50",
+};
+
+export default function Button({
+  type = "button",
+  variant = "primary",
+  onClick,
+  children,
+}) {
   return (
     <button
       type={type}
       onClick={onClick}
-      className="flex shrink-0 items-center justify-center gap-2 px-6 py-3 rounded-full text-[15px] font-medium leading-none tracking-[-0.01em] cursor-pointer transition-colors duration-150 bg-white text-[#181920] hover:bg-white/95 first:bg-[#181920] first:text-white first:hover:bg-[#232530]  "
+      className={`flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-3 text-[15px] font-semibold leading-none transition duration-150 ${variants[variant]}`}
     >
       {children}
     </button>
