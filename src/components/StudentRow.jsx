@@ -6,7 +6,7 @@ export default function StudentRow({ student, onToggle }) {
         id={`student-${student.id}`}
         checked={student.present}
         onChange={() => onToggle(student.id)}
-        className="h-5 w-5 cursor-pointer rounded border-slate-300 text-violet-600 focus:ring-violet-500"
+        className="h-5 w-5 cursor-pointer rounded border-slate-300 text-violet-600 
       />
       <label
         htmlFor={`student-${student.id}`}
@@ -14,7 +14,7 @@ export default function StudentRow({ student, onToggle }) {
       >
         {student.name}
         <span className="ml-1.5 font-normal text-slate-400">
-          · vijueshmëria –
+           vijueshmëria 
         </span>
       </label>
     </div>
