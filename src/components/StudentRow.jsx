@@ -6,7 +6,7 @@ export default function StudentRow({ student, onToggle }) {
         id={`student-${student.id}`}
         checked={student.present}
         onChange={() => onToggle(student.id)}
-        className="h-5 w-5 cursor-pointer rounded border-slate-300 text-violet-600 
+        className="h-5 w-5 cursor-pointer rounded border-slate-300 text-violet-600 "
       />
       <label
         htmlFor={`student-${student.id}`}

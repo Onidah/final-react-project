@@ -2,11 +2,96 @@ import { useState } from "react";
 import Button from "../components/Button";
 import CardHolder from "../components/CardHolder";
 import AttendanceTracker from "../components/AttendanceTracker";
+import TopicTracker from "../components/TopicTracker";
 
 const TABS = ["Ecuria", "Tema & Materialet", "Prezenca"];
 
+const initialTopics = [
+  {
+    id: 1,
+    week: "Java 1",
+    title: "HTML & JS bazat",
+    completed: true,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 2,
+    week: "Java 2",
+    title: "Komponentet",
+    completed: true,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 3,
+    week: "Java 3",
+    title: "Props & State",
+    completed: true,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 4,
+    week: "Java 4",
+    title: "Events",
+    completed: true,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 5,
+    week: "Java 5",
+    title: "React Hooks",
+    completed: true,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 6,
+    week: "Java 6",
+    title: "React Router",
+    completed: false,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 7,
+    week: "Java 7",
+    title: "Tailwind CSS",
+    completed: false,
+    material: "",
+    homework: "",
+  },
+  {
+    id: 8,
+    week: "Java 8",
+    title: "Projekti Final",
+    completed: false,
+    material: "",
+    homework: "",
+  },
+];
+
 export default function Instructor() {
   const [activeTab, setActiveTab] = useState("Prezenca");
+  const [topics, setTopics] = useState(initialTopics);
+
+  const handleToggle = (id) => {
+    setTopics((prev) =>
+      prev.map((topic) =>
+        topic.id === id ? { ...topic, completed: !topic.completed } : topic
+      )
+    );
+  };
+
+  const handleChangeField = (id, field, value) => {
+    setTopics((prev) =>
+      prev.map((topic) =>
+        topic.id === id ? { ...topic, [field]: value } : topic
+      )
+    );
+  };
 
   return (
     <main className="min-h-screen">
@@ -27,14 +112,12 @@ export default function Instructor() {
 
       {activeTab === "Tema & Materialet" && (
         <div className="px-4 py-6 sm:px-8">
-          <div className="rounded-[24px] border border-slate-100 bg-white p-6 shadow-sm">
-            <h2 className="text-[20px] font-bold text-zinc-900">
-              Tema & Materialet
-            </h2>
-            <p className="mt-2 text-slate-500">
-              Këtu dalin temat dhe materialet.
-            </p>
-          </div>
+          <TopicTracker
+            groupName="Grupi A"
+            topics={topics}
+            onToggle={handleToggle}
+            onChangeField={handleChangeField}
+          />
         </div>
       )}
 
