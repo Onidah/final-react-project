@@ -20,7 +20,7 @@ const initialCourses = [
       t(5, "React Hooks"),
       t(6, "Routing"),
       t(7, "API & Fetch"),
-      t(8,"Final Project"),
+      t(8,"Projekti final")
     ],
   },
   {
