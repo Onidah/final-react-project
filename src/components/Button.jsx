@@ -2,7 +2,7 @@ const variants = {
   primary:
     "bg-gradient-to-br from-indigo-400 to-violet-600 text-white shadow-lg shadow-violet-500/30 hover:brightness-110",
   secondary:
-    "bg-white text-zinc-800 border border-slate-200 hover:bg-slate-50",
+    "bg-white text-zinc-700 border border-slate-200 hover:bg-slate-50",
 };
 
 export default function Button({
