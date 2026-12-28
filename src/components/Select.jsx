@@ -1,4 +1,10 @@
-export default function Select({ id, value, onChange, options, className = "" }) {
+export default function Select({
+  id,
+  value,
+  onChange,
+  options,
+  className = "",
+}) {
   return (
     <select
       id={id}

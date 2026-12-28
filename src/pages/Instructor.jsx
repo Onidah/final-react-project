@@ -1,97 +1,23 @@
 import { useState } from "react";
 import Button from "../components/Button";
-import CardHolder from "../components/CardHolder";
+import InstructorProgressBoard from "../components/InstructorProgressBoard";
 import AttendanceTracker from "../components/AttendanceTracker";
 import TopicTracker from "../components/TopicTracker";
 
 const TABS = ["Ecuria", "Tema & Materialet", "Prezenca"];
 
-const initialTopics = [
-  {
-    id: 1,
-    week: "Java 1",
-    title: "HTML & JS bazat",
-    completed: true,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 2,
-    week: "Java 2",
-    title: "Komponentet",
-    completed: true,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 3,
-    week: "Java 3",
-    title: "Props & State",
-    completed: true,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 4,
-    week: "Java 4",
-    title: "Events",
-    completed: true,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 5,
-    week: "Java 5",
-    title: "React Hooks",
-    completed: true,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 6,
-    week: "Java 6",
-    title: "React Router",
-    completed: false,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 7,
-    week: "Java 7",
-    title: "Tailwind CSS",
-    completed: false,
-    material: "",
-    homework: "",
-  },
-  {
-    id: 8,
-    week: "Java 8",
-    title: "Projekti Final",
-    completed: false,
-    material: "",
-    homework: "",
-  },
-];
-
-export default function Instructor() {
+export default function Instructor({
+  groups,
+  getGroupStats,
+  onToggleGroupTopic,
+  onUpdateGroupTopicField,
+  onToggleAttendance,
+}) {
   const [activeTab, setActiveTab] = useState("Prezenca");
-  const [topics, setTopics] = useState(initialTopics);
+  const [selectedGroupId, setSelectedGroupId] = useState(groups[0]?.id ?? "");
 
-  const handleToggle = (id) => {
-    setTopics((prev) =>
-      prev.map((topic) =>
-        topic.id === id ? { ...topic, completed: !topic.completed } : topic
-      )
-    );
-  };
-
-  const handleChangeField = (id, field, value) => {
-    setTopics((prev) =>
-      prev.map((topic) =>
-        topic.id === id ? { ...topic, [field]: value } : topic
-      )
-    );
-  };
+  const selectedGroup = groups.find((g) => g.id === Number(selectedGroupId));
+  const stats = selectedGroup ? getGroupStats(selectedGroup) : null;
 
   return (
     <main className="min-h-screen">
@@ -108,20 +34,58 @@ export default function Instructor() {
         ))}
       </div>
 
-      {activeTab === "Ecuria" && <CardHolder />}
+      {activeTab === "Ecuria" && (
+        <InstructorProgressBoard
+          groups={groups}
+          getGroupStats={getGroupStats}
+        />
+      )}
 
       {activeTab === "Tema & Materialet" && (
-        <div className="px-4 py-6 sm:px-8">
-          <TopicTracker
-            groupName="Grupi A"
-            topics={topics}
-            onToggle={handleToggle}
-            onChangeField={handleChangeField}
-          />
+        <div className="mx-auto max-w-4xl space-y-5 px-4 py-6 sm:px-8">
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor="topic-group-select"
+              className="text-[15px] font-medium text-zinc-900"
+            >
+              Grupi:
+            </label>
+            <select
+              id="topic-group-select"
+              value={selectedGroupId}
+              onChange={(e) => setSelectedGroupId(Number(e.target.value))}
+              className="cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[14px] font-medium text-zinc-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-300"
+            >
+              {groups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name} – {getGroupStats(g).courseName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {selectedGroup && stats && (
+            <TopicTracker
+              groupName={selectedGroup.name}
+              topics={stats.topics}
+              onToggle={(topicId) =>
+                onToggleGroupTopic(selectedGroup.id, topicId)
+              }
+              onChangeField={(topicId, field, value) =>
+                onUpdateGroupTopicField(selectedGroup.id, topicId, field, value)
+              }
+            />
+          )}
         </div>
       )}
 
-      {activeTab === "Prezenca" && <AttendanceTracker />}
+      {activeTab === "Prezenca" && (
+        <AttendanceTracker
+          groups={groups}
+          getGroupStats={getGroupStats}
+          onToggleAttendance={onToggleAttendance}
+        />
+      )}
     </main>
   );
 }

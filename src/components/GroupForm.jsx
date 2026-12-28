@@ -26,7 +26,9 @@ export default function GroupForm({ courses, instructors, onAddGroup }) {
 
     if (!name.trim()) return setError("Shkruaj emrin e grupit.");
     if (days.length === 0) return setError("Zgjidh të paktën një ditë.");
-    if (start >= end) return setError("Ora e fillimit duhet të jetë para orës së mbarimit.");
+    if (start >= end) {
+      return setError("Ora e fillimit duhet të jetë para orës së mbarimit.");
+    }
 
     const result = onAddGroup({
       name: name.trim(),
@@ -38,7 +40,7 @@ export default function GroupForm({ courses, instructors, onAddGroup }) {
       room: room.trim(),
     });
 
-    if (result) return setError(result); // konflikt
+    if (result) return setError(result);
 
     setError("");
     setName("");

@@ -6,117 +6,17 @@ import CourseList from "../components/CourseList";
 import GroupForm from "../components/GroupForm";
 import GroupList from "../components/GroupList";
 
-const t = (id, title) => ({ id, title });
-
-const initialCourses = [
-  {
-    id: 1,
-    name: "React Frontend",
-    topics: [
-      t(1, "HTML & JS bazat"),
-      t(2, "Komponentet"),
-      t(3, "Props & State"),
-      t(4, "Events"),
-      t(5, "React Hooks"),
-      t(6, "Routing"),
-      t(7, "API & Fetch"),
-      t(8,"Projekti final")
-    ],
-  },
-  {
-    id: 2,
-    name: "Web Design me CSS",
-    topics: [
-      t(1, "Box model"),
-      t(2, "Flexbox"),
-      t(3, "Responsive design"),
-      t(4, "CSS Grid"),
-      t(5, "Animacione"),
-      t(6, "Projekti final"),
-    ],
-  },
-];
-
-const instructors = [
-  { id: 1, name: "Arben Krasniqi" },
-  { id: 2, name: "Elira Hoxha" },
-];
-
-const initialGroups = [
-  {
-    id: 1,
-    name: "Grupi A",
-    courseId: 1,
-    instructorId: 1,
-    days: ["Hën", "Mër"],
-    start: "18:00",
-    end: "20:00",
-    room: "Salla 1",
-    students: 2,
-    progress: 63,
-  },
-  {
-    id: 2,
-    name: "Grupi B",
-    courseId: 2,
-    instructorId: 2,
-    days: ["Mar", "Enj"],
-    start: "10:00",
-    end: "12:00",
-    room: "Salla 2",
-    students: 2,
-    progress: 50,
-  },
-];
-
-function Admin() {
+function Admin({
+  courses,
+  groups,
+  instructors,
+  getGroupStats,
+  onAddCourse,
+  onAddTopic,
+  onAddGroup,
+  onDeleteGroup,
+}) {
   const [tab, setTab] = useState("dashboard");
-  const [courses, setCourses] = useState(initialCourses);
-  const [groups, setGroups] = useState(initialGroups);
-
-  function addCourse(name) {
-    setCourses((prev) => [...prev, { id: Date.now(), name, topics: [] }]);
-  }
-
-  function addTopic(courseId, title) {
-    setCourses((prev) =>
-      prev.map((c) =>
-        c.id === courseId
-          ? { ...c, topics: [...c.topics, { id: Date.now(), title }] }
-          : c
-      )
-    );
-  }
-
-  // kthen tekst gabimi nëse ka përplasje, ose null nëse është ok
-  function addGroup(data) {
-    const conflict = groups.find((g) => {
-      const shareDay = g.days.some((d) => data.days.includes(d));
-      const overlap = data.start < g.end && g.start < data.end;
-      const sameResource =
-        g.instructorId === data.instructorId ||
-        g.room.toLowerCase() === data.room.toLowerCase();
-      return shareDay && overlap && sameResource;
-    });
-
-    if (conflict) {
-      const reason =
-        conflict.instructorId === data.instructorId ? "Instruktori" : "Salla";
-      return `${reason} është i zënë me ${conflict.name} (${conflict.days.join(
-        "/"
-      )} ${conflict.start}–${conflict.end}).`;
-    }
-
-    setGroups((prev) => [
-      ...prev,
-      { id: Date.now(), ...data, students: 0, progress: 0 },
-    ]);
-    return null;
-  }
-
-  function deleteGroup(id) {
-    setGroups((prev) => prev.filter((g) => g.id !== id));
-  }
 
   return (
     <main>
@@ -142,12 +42,14 @@ function Admin() {
       </div>
 
       <div className="px-4 pb-10 pt-4 sm:px-8">
-        {tab === "dashboard" && <CardHolder />}
+        {tab === "dashboard" && (
+          <CardHolder groups={groups} getGroupStats={getGroupStats} />
+        )}
 
         {tab === "kurset" && (
           <div className="max-w-4xl space-y-4">
-            <CourseForm onAddCourse={addCourse} />
-            <CourseList courses={courses} onAddTopic={addTopic} />
+            <CourseForm onAddCourse={onAddCourse} />
+            <CourseList courses={courses} onAddTopic={onAddTopic} />
           </div>
         )}
 
@@ -156,13 +58,14 @@ function Admin() {
             <GroupForm
               courses={courses}
               instructors={instructors}
-              onAddGroup={addGroup}
+              onAddGroup={onAddGroup}
             />
             <GroupList
               groups={groups}
               courses={courses}
               instructors={instructors}
-              onDelete={deleteGroup}
+              getGroupStats={getGroupStats}
+              onDelete={onDeleteGroup}
             />
           </div>
         )}
